@@ -1,3 +1,52 @@
+
+#temaClaro{
+  background-color: aliceblue;
+  transition: background-color 0.3s, color 0.3s;
+  color: black;
+  h1,h2,h3,button,input,ul{
+    color: black;
+  }
+  button,input{
+    background-color: black;
+    color: aliceblue;
+    border-color: aliceblue;
+   &:hover {
+    border-color: var(--accent-border);
+  }
+  }hr{
+    background-color: aliceblue;
+    color: black;
+    border-color: black;
+  }
+   .navigation{
+    color: black;
+  }
+  
+}
+
+#temaEscuro{
+  background-color: black;
+  transition: background-color 0.3s, color 0.3s;
+  color: aliceblue;
+  h1,h2,h3,button,input,ul{
+    color: rgb(213, 189, 222);
+  }
+  button,input{
+    background-color: aliceblue;
+    color: black;
+    border-color: black;
+    &:hover {
+    border-color: var(--accent-border);
+  }
+  }hr{
+    background-color: black;
+    color: aliceblue;
+    border-color: aliceblue;
+  } .navigation{
+    color: aliceblue;
+  }
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
