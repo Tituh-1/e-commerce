@@ -4,6 +4,8 @@ export default function FilterBar({ filter, setFilter }) {
     'Todos',
     'Refrigerante',
     'Alcoolica',
+    'Sucos',
+    'Águas'
     //adicionar mais filtros dps
   ]
 

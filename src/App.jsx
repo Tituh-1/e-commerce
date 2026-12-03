@@ -1,5 +1,6 @@
 import { Routes, Route, BrowserRouter } from "react-router-dom"
 import Inicio from "./pages/inicio"
+import CadastroProduto from "./pages/cadProdTemp"
 import './App.css'
 
 function App() {
@@ -7,6 +8,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Inicio />} />
+        <Route path="/cad" element={<CadastroProduto />} />
       </Routes>
     </BrowserRouter>
   )

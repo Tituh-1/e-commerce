@@ -19,7 +19,6 @@ export const salvarProduto = async (produto) => {
         data: new Date().toISOString(),
         })
 }
-
 export const buscarProduto = async (id) => {
     const db = await dbPromise
 
