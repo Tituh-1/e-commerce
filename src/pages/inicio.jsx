@@ -18,9 +18,10 @@ export default function Inicio() {
         <h1>LOJA DE BEBIDAS EBAAA UHUUL!</h1>
         <SearchBar search={search} setSearch={setSearch} />
         <FilterBar filter={filter} setFilter={setFilter} />
-        <Link to="/Cadastro">
-        <button>Cadastre-se</button>
+        <Link to="/Login">
+        <button>Login</button>
         </Link>
+
     </section>
 
    

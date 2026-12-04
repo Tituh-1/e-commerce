@@ -1,4 +1,5 @@
 import UsuarioCadastro from '../components/usuarioCadastro';
+import { Link } from 'react-router-dom';
 
 function Cadastro() {
 
@@ -6,6 +7,8 @@ function Cadastro() {
     <div className="cadastro-container">
 
       <UsuarioCadastro />
+
+       
 
     </div>
   );
