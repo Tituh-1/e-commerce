@@ -32,11 +32,14 @@ function UsuarioCadastro() {
   }
 
   return (
+
+    <div className="container-login">
+
     <div className="cadastro-container">
 
       <h1>Cadastre-se</h1>
 
-      <form onSubmit={cadastrarUsuario}>
+      <form onSubmit={cadastrarUsuario} className="form-login">
 
         <input
           type="text"
@@ -91,6 +94,8 @@ function UsuarioCadastro() {
         </button>
 
       </form>
+
+    </div>
 
     </div>
   );

@@ -19,7 +19,10 @@ function UsuarioLogin() {
   }
 
   return (
-    <form onSubmit={entrar}>
+
+    <div className="container-login">
+
+    <form onSubmit={entrar} className="form-login">
 
       <input
         type="text"
@@ -29,6 +32,7 @@ function UsuarioLogin() {
         required 
       />
 
+          
       <input
         type="password"
         placeholder="Digite sua senha"
@@ -42,6 +46,8 @@ function UsuarioLogin() {
       </button>
 
     </form>
+
+      </div> 
   );
 }
 
