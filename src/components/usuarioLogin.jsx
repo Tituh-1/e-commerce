@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { buscarCliente } from '../database/db';
+import { useAuth } from '../context/compartilhar';
+import { useNavigate } from 'react-router-dom';
 
 function UsuarioLogin() {
 
   const [usuario, setUsuario] = useState('');
   const [senha, setSenha] = useState('');
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
   async function entrar(e) {
     e.preventDefault();
@@ -22,7 +26,11 @@ function UsuarioLogin() {
         return;
       }
 
+      login(cliente);
+
        alert(`Bem-vindo(a), ${cliente.nome}!`);
+
+       navigate('/'); 
     }
     catch (error) {
       console.error('Erro ao buscar o cliente:', error);
@@ -38,8 +46,8 @@ function UsuarioLogin() {
     <form onSubmit={entrar} className="form-login">
 
       <input
-        type="text"
-        placeholder="Digite seu usuário"
+        type="email"
+        placeholder="Digite seu e-mail"
         value={usuario}
         onChange={(e) => setUsuario(e.target.value)}
         required 
