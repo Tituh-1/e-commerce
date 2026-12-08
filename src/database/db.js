@@ -1,12 +1,17 @@
 import { openDB } from "idb"
 
-const dbPromise = openDB('meu-db', 1, {
+const dbPromise = openDB('meu-db', 2, {
   upgrade(db) {
     if (!db.objectStoreNames.contains('produtos')) {
       db.createObjectStore('produtos', {
          keyPath: 'id',
         autoIncrement: true 
         })
+    }
+    if (!db.objectStoreNames.contains('clientes')) {
+      db.createObjectStore('clientes', {
+        keyPath: 'email'
+      })
     }
   }
 })
@@ -45,4 +50,19 @@ export const atualizarProduto = async (id, produto) => {
         ...produto,
         id: Number(id)
     })
+}
+
+export const salvarCliente = async (cliente) => {
+    const db = await dbPromise
+
+    return await db.add('clientes', {
+        ...cliente,
+        dataCadastro: new Date().toISOString()
+    })
+}
+
+export const buscarCliente = async (email) => {
+    const db = await dbPromise
+
+    return await db.get('clientes', email)
 }

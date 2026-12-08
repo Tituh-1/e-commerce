@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom' ;
+import { salvarCliente } from '../database/db';
 
 function UsuarioCadastro() {
 
@@ -10,7 +10,7 @@ function UsuarioCadastro() {
   const [senha, setSenha] = useState('');
   const [confirmarSenha, setConfirmarSenha] = useState('');
 
-  function cadastrarUsuario(e) {
+  async function cadastrarUsuario(e) {
     e.preventDefault();
 
     if (senha !== confirmarSenha) {
@@ -26,10 +26,17 @@ function UsuarioCadastro() {
       senha
     };
 
-    console.log(usuario);
+    try {
+
+    await salvarCliente(usuario);
 
     alert('Cadastro realizado com sucesso!');
   }
+  catch (error) {
+    console.error('Erro ao salvar o cliente:', error);
+    alert('Ocorreu um erro ao cadastrar. Por favor, tente novamente.');
+  }
+}
 
   return (
 

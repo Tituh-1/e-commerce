@@ -1,21 +1,34 @@
 import { useState } from 'react';
+import { buscarCliente } from '../database/db';
 
 function UsuarioLogin() {
 
   const [usuario, setUsuario] = useState('');
   const [senha, setSenha] = useState('');
 
-  function entrar(e) {
+  async function entrar(e) {
     e.preventDefault();
 
-    const dadosLogin = {
-      usuario,
-      senha
-    };
+    try {
+      const cliente = await buscarCliente(usuario);
 
-    console.log(dadosLogin);
+      if (!cliente) {
+        alert('Usuário não encontrado!');
+        return;
+      }
 
-        alert('Login realizado com sucesso!');
+      if (cliente.senha !== senha) {
+        alert('Senha incorreta!');
+        return;
+      }
+
+       alert(`Bem-vindo(a), ${cliente.nome}!`);
+    }
+    catch (error) {
+      console.error('Erro ao buscar o cliente:', error);
+      alert('Ocorreu um erro ao tentar entrar. Por favor, tente novamente.');
+    }
+
   }
 
   return (
