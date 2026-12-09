@@ -7,6 +7,8 @@ import FilterBar from "../components/botãoFiltro"
 import { listarProdutos } from "../database/db"
 import { useEffect, useState } from "react"
 import ProdutoCard from "../components/ProdutoCard"
+import Header from "../components/Header"
+
 
 export default function Inicio() {
     const [dark, setDark] = useState(false);
@@ -44,8 +46,7 @@ export default function Inicio() {
             />
 
             <NavigateButton path="/admin" nome="Tela de Admin" />
-
-            <h1>LOJA DE BEBIDAS EBAAA UHUUL!</h1>
+            <Header />
 
             <div className="Filtros">
                 <SearchBar
