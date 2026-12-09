@@ -24,7 +24,6 @@ export const salvarProduto = async (produto) => {
         data: new Date().toISOString(),
         })
 }
-
 export const buscarProduto = async (id) => {
     const db = await dbPromise
 
@@ -51,7 +50,6 @@ export const atualizarProduto = async (id, produto) => {
         id: Number(id)
     })
 }
-
 export const salvarCliente = async (cliente) => {
     const db = await dbPromise
 
@@ -66,3 +64,28 @@ export const buscarCliente = async (email) => {
 
     return await db.get('clientes', email)
 }
+
+export const salvarProdutosEmLote = async (produtos) => {
+    const db = await dbPromise;
+    const tx = db.transaction("produtos", "readwrite");
+
+    try {
+        const resultados = await Promise.all(
+            produtos.map((produto) =>
+                tx.store.add({
+                    ...produto,
+                    preco: Number(produto.preco),
+                    data: new Date().toISOString()
+                })
+            )
+        );
+
+        await tx.done;
+        return resultados;
+    } catch (erro) {
+        tx.abort();
+        throw erro;
+    }
+};
+
+

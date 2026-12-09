@@ -2,8 +2,10 @@
 export default function FilterBar({ filter, setFilter }) {
   const categories = [
     'Todos',
-    'Refrigerante',
+    'Refrigerantes',
     'Alcoolica',
+    'Sucos',
+    'Águas'
     //adicionar mais filtros dps
   ]
 
