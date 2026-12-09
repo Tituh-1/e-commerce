@@ -29,7 +29,7 @@
   transition: background-color 0.3s, color 0.3s;
   color: aliceblue;
   h1,h2,h3,button,input,ul{
-    color: rgb(213, 189, 222);
+    color: aliceblue;
   }
   button,input{
     background-color: aliceblue;
