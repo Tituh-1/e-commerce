@@ -8,7 +8,7 @@ function Cadastro() {
 
       <UsuarioCadastro />
 
-       
+       <Link to="/Login"> Já tem uma conta? Faça login</Link>
 
     </div>
   );

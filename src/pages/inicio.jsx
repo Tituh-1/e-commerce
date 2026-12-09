@@ -3,8 +3,6 @@ import "../App.css";
 import NavigateButton from "../components/navigateButton";
 import SearchBar from "../components/barraPesquisa";
 import FilterBar from "../components/botãoFiltro";
-import { Link } from "react-router-dom";
-import { useAuth } from "../context/compartilhar";
 import { listarProdutos } from "../database/db";
 import { useEffect, useState } from "react";
 import ProdutoCard from "../components/ProdutoCard";
@@ -18,7 +16,7 @@ export default function Inicio() {
   const [filter, setFilter] = useState("Todos");
   const [produtos, setProdutos] = useState([]);
 
-  const { cliente, logout } = useAuth();
+
 
   useEffect(() => {
     const carregarProdutos = async () => {
@@ -46,23 +44,8 @@ export default function Inicio() {
         dark={dark}
         onToggle={() => setDark(!dark)}
       />
-
-      <h1>LOJA DE BEBIDAS EBAAA UHUUL!</h1>
-
-      {cliente ? (
-        <div>
-          <p>Bem-vindo(a), {cliente.nome}!</p>
-          <button onClick={logout}>Sair</button>
-        </div>
-      ) : (
-        <div>
-          <Link to="/Login">
-            <button>Login</button>
-          </Link>
-        </div>
-      )}
-
-      <NavigateButton path="/admin" nome="Tela de Admin" />
+      <br></br>
+      
 
       <Header />
 
@@ -98,6 +81,8 @@ export default function Inicio() {
       </section>
 
       <NavigateButton />
+      <NavigateButton path="/admin" nome="Tela de Admin" />
     </section>
+    
   );
 }

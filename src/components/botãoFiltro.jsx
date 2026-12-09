@@ -3,6 +3,7 @@ export default function FilterBar({ filter, setFilter }) {
   const categories = [
     'Todos',
     'Refrigerantes',
+    'Energéticos',
     'Alcoolica',
     'Sucos',
     'Águas'

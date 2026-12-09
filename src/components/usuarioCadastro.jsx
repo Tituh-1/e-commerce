@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { salvarCliente } from '../database/db';
 
+
 function UsuarioCadastro() {
 
   const [nome, setNome] = useState('');
