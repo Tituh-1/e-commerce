@@ -5,7 +5,9 @@ export default function Header() {
 
     return (
         <header className="header">
-            <h1>Loja de Bebidas</h1>
+            <div className="logo">
+                <h1>DrinkALot</h1>
+            </div>
 
             <nav>
                 <Link to="/Carrinho">
@@ -26,6 +28,8 @@ export default function Header() {
             )}
                     
             </nav>
+            
         </header>
+        
     )
 }

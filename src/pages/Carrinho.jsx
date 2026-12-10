@@ -1,6 +1,7 @@
 import ThemeButton from "../components/theme-button"
 import '../App.css'
 import '../carrinho.css'
+import NavigateButton from "../components/navigateButton"
 import { useState, useEffect } from "react"
 import { listarCarrinho, atualizarQuantidade, removerDoCarrinho } from "../database/db"
 
@@ -49,7 +50,7 @@ export default function Carrinho() {
   return (
     <section id={tema}>
       <ThemeButton dark={dark} onToggle={() => setDark(!dark)} />
-
+     <NavigateButton path="/" nome="Voltar" />
       <h1>Carrinho</h1>
 
       {erro && <p className="erro">{erro}</p>}
