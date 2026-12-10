@@ -1,10 +1,10 @@
 import UsuarioLogin from '../components/UsuarioLogin';
 import { Link } from 'react-router-dom';
-
+import NavigateButton from '../components/navigateButton';
 function Login() {
   return (
     <div className="login-container">
-
+      <NavigateButton path="/" nome="Voltar" />
       <h1>Entrar na minha conta</h1>
 
       <UsuarioLogin />
@@ -13,7 +13,7 @@ function Login() {
         Não possui uma conta?
         <Link to="/Cadastro"> Cadastre-se</Link>
       </p>
-
+    
     </div>
   );
 }

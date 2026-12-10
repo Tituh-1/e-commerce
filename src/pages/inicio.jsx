@@ -40,16 +40,16 @@ export default function Inicio() {
 
   return (
     <section id={tema}>
-      <ThemeButton
-        dark={dark}
-        onToggle={() => setDark(!dark)}
-      />
-      <br></br>
-      
+     
 
       <Header />
 
       <div className="Filtros">
+         <ThemeButton
+        dark={dark}
+        onToggle={() => setDark(!dark)}
+      />
+      
         <SearchBar
           search={search}
           setSearch={setSearch}

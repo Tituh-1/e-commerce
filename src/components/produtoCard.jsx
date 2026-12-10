@@ -1,7 +1,19 @@
-
 import { Link } from "react-router-dom"
+import { adicionarAoCarrinho } from "../database/db"
 
 function ProdutoCard({ produto }) {
+
+    const handleAdicionar = async () => {
+        try {
+            await adicionarAoCarrinho(produto)
+
+            alert(`${produto.nome} adicionado ao carrinho!`)
+        } catch (erro) {
+            console.error("Erro ao adicionar:", erro)
+            alert("Erro ao adicionar produto.")
+        }
+    }
+
     return (
         <div className="produto-card">
             <Link
@@ -23,8 +35,11 @@ function ProdutoCard({ produto }) {
                 </h2>
             </Link>
 
-            <button type="button">
-                Adicionar ao carrinho 
+            <button
+                type="button"
+                onClick={handleAdicionar}
+            >
+                Adicionar ao carrinho
             </button>
         </div>
     )

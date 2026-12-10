@@ -7,6 +7,7 @@ import './App.css'
 import Cadastro from './pages/Cadastro'
 import Login from './pages/login'
 import { AuthProvider } from "./context/compartilhar";
+import Carrinho from "./pages/Carrinho"
 
 function App() {
    return (
@@ -18,6 +19,7 @@ function App() {
           <Route path="/Login" element={<Login />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/produto/:id" element={<ProdutoDetalhe />} />
+          <Route path="/Carrinho" element={<Carrinho />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

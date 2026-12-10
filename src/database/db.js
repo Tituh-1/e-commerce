@@ -1,6 +1,6 @@
 import { openDB } from "idb"
 
-const dbPromise = openDB('meu-db', 2, {
+const dbPromise = openDB('meu-db', 3, {
   upgrade(db) {
     if (!db.objectStoreNames.contains('produtos')) {
       db.createObjectStore('produtos', {
@@ -11,6 +11,11 @@ const dbPromise = openDB('meu-db', 2, {
     if (!db.objectStoreNames.contains('clientes')) {
       db.createObjectStore('clientes', {
         keyPath: 'email'
+      })
+    }
+    if (!db.objectStoreNames.contains('carrinho')) {
+      db.createObjectStore('carrinho', {
+        keyPath: 'produtoId'
       })
     }
   }
@@ -88,4 +93,48 @@ export const salvarProdutosEmLote = async (produtos) => {
     }
 };
 
+export const adicionarAoCarrinho = async (produto) => {
+    console.log("1. Produto recebido:", produto)
 
+    const db = await dbPromise
+    console.log("2. Banco encontrado:", db.objectStoreNames)
+
+    try {
+        const resultado = await db.put('carrinho', {
+            produtoId: Number(produto.id),
+            nome: produto.nome,
+            preco: Number(produto.preco),
+            quantidade: 1
+        })
+
+        console.log("3. Produto salvo! ID:", resultado)
+
+        return resultado
+
+    } catch (erro) {
+        console.error("Erro ao salvar no carrinho:", erro)
+        throw erro
+    }
+}
+export const listarCarrinho = async () => {
+    const db = await dbPromise
+
+    return await db.getAll('carrinho')
+}
+
+export const atualizarQuantidade = async (produtoId, quantidade) => {
+    const db = await dbPromise
+    const item = await db.get('carrinho', Number(produtoId))
+    if (!item) return
+    // Se o item não existe no carrinho, não faz nada
+    return await db.put('carrinho', {
+        ...item,
+        quantidade: quantidade
+    })
+}
+
+export const removerDoCarrinho = async (produtoId) => {
+    const db = await dbPromise
+
+    return await db.delete('carrinho', Number(produtoId))
+}

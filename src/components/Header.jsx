@@ -8,9 +8,9 @@ export default function Header() {
             <h1>Loja de Bebidas</h1>
 
             <nav>
-                <button type="button">
-                    Carrinho
-                </button>
+                <Link to="/Carrinho">
+                    <button>Carrinho</button>
+                </Link>
 
             {cliente ? (
                 <div>
