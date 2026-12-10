@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
-import { useAuth } from "../context/compartilhar";
+import { useAuth } from "../../context/compartilhar";
+import "./Header.css";
+
 export default function Header() {
     const { cliente, logout } = useAuth();
 

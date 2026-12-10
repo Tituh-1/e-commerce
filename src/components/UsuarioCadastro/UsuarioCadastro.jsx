@@ -1,8 +1,14 @@
 import { useState } from 'react';
-import { salvarCliente } from '../database/db';
+import { salvarCliente } from '../../database/db';
+import { useDialog } from '../../context/useDialog';
+import './UsuarioCadastro.css';
 
 
+/**
+ * Formulário de cadastro de clientes com confirmação de senha e persistência local.
+ */
 function UsuarioCadastro() {
+  const { abrirAlerta } = useDialog();
 
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
@@ -15,7 +21,11 @@ function UsuarioCadastro() {
     e.preventDefault();
 
     if (senha !== confirmarSenha) {
-      alert('As senhas não coincidem!');
+      // Substitui alert() nativo por modal acessível antes de abortar o envio
+      await abrirAlerta('As senhas não coincidem!', {
+        titulo: 'Atenção',
+        tipo: 'erro'
+      });
       return;
     }
 
@@ -31,11 +41,17 @@ function UsuarioCadastro() {
 
     await salvarCliente(usuario);
 
-    alert('Cadastro realizado com sucesso!');
+    await abrirAlerta('Cadastro realizado com sucesso!', {
+      titulo: 'Bem-vindo(a)!',
+      tipo: 'sucesso'
+    });
   }
   catch (error) {
     console.error('Erro ao salvar o cliente:', error);
-    alert('Ocorreu um erro ao cadastrar. Por favor, tente novamente.');
+    await abrirAlerta('Ocorreu um erro ao cadastrar. Por favor, tente novamente.', {
+      titulo: 'Erro no cadastro',
+      tipo: 'erro'
+    });
   }
 }
 

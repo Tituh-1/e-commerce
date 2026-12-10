@@ -1,10 +1,14 @@
+import "./BotaoFiltro.css";
 
+/**
+ * Seletor de filtro por categoria do catálogo.
+ */
 export default function FilterBar({ filter, setFilter }) {
   const categories = [
     'Todos',
     'Refrigerantes',
     'Energéticos',
-    'Alcoolica',
+    'Alcoólicas',
     'Sucos',
     'Águas'
     //adicionar mais filtros dps

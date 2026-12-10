@@ -1,12 +1,17 @@
-
 import { useEffect, useState } from "react"
 import { useParams, Link } from "react-router-dom"
 import { buscarProduto } from "../database/db"
+import ModalCarrinho from "../components/ModalCarrinho/ModalCarrinho"
+import "./css/ProdutoDetalhe.css"
 
+/**
+ * Página de detalhes do produto selecionado via parâmetro `:id` da URL.
+ */
 export default function ProdutoDetalhe() {
     const { id } = useParams()
     const [produto, setProduto] = useState(null)
     const [carregando, setCarregando] = useState(true)
+    const [modalAberto, setModalAberto] = useState(false)
 
     useEffect(() => {
         const carregarProduto = async () => {
@@ -51,9 +56,17 @@ export default function ProdutoDetalhe() {
                     currency: "BRL"
                 })}
             </h2>
-            <button type="button">
+            <button type="button" onClick={() => setModalAberto(true)}>
                 Adicionar ao carrinho
             </button>
+
+            {/* Reaproveita o mesmo ModalCarrinho da vitrine na tela de detalhes */}
+            {modalAberto && (
+                <ModalCarrinho
+                    produto={produto}
+                    onFechar={() => setModalAberto(false)}
+                />
+            )}
         </section>
     )
 }

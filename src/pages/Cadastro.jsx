@@ -1,5 +1,6 @@
-import UsuarioCadastro from '../components/usuarioCadastro';
+import UsuarioCadastro from '../components/UsuarioCadastro/UsuarioCadastro';
 import { Link } from 'react-router-dom';
+import './css/Cadastro.css';
 
 function Cadastro() {
 

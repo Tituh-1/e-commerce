@@ -1,12 +1,17 @@
-
 import { useEffect, useState } from "react"
 import {
     listarProdutos,
     excluirProduto,
     atualizarProduto
-} from "../database/db"
+} from "../../database/db"
+import { useDialog } from "../../context/useDialog"
+import "./ListaProdutosAdmin.css"
 
+/**
+ * Listagem administrativa com suporte a edição e exclusão de produtos no IndexedDB.
+ */
 export default function ListaProdutosAdmin() {
+    const { abrirAlerta, abrirConfirmacao } = useDialog()
     const [produtos, setProdutos] = useState([])
     const [editando, setEditando] = useState(null)
 
@@ -16,11 +21,26 @@ export default function ListaProdutosAdmin() {
     }
 
     useEffect(() => {
-        carregarProdutos()
+        // Flag de cleanup evita race condition e setState após desmontagem caso a rota mude
+        // antes de o IndexedDB responder (também atende à regra react-hooks/set-state-in-effect)
+        let ativo = true
+        const carregarInicial = async () => {
+            const dados = await listarProdutos()
+            if (ativo) setProdutos(dados)
+        }
+        carregarInicial()
+        return () => {
+            ativo = false
+        }
     }, [])
 
     const deletarProduto = async (id) => {
-        const confirmar = window.confirm("Deseja excluir este produto?")
+        // Aguarda a resposta booleana da Promise do modal em vez de usar window.confirm()
+        const confirmar = await abrirConfirmacao("Deseja excluir este produto?", {
+            titulo: "Excluir produto",
+            textoConfirmar: "Excluir",
+            textoCancelar: "Cancelar"
+        })
 
         if (!confirmar) return
 
@@ -29,6 +49,7 @@ export default function ListaProdutosAdmin() {
     }
 
     const iniciarEdicao = (produto) => {
+        // Cria uma cópia superficial para editar no formulário sem mutar o item da lista
         setEditando({ ...produto })
     }
 
@@ -44,12 +65,18 @@ export default function ListaProdutosAdmin() {
                 categoria: editando.categoria
             })
 
-            alert("Produto atualizado!")
+            await abrirAlerta("Produto atualizado!", {
+                titulo: "Sucesso",
+                tipo: "sucesso"
+            })
             setEditando(null)
             await carregarProdutos()
 
         } catch (erro) {
-            alert("Erro ao atualizar produto: " + erro.message)
+            await abrirAlerta("Erro ao atualizar produto: " + erro.message, {
+                titulo: "Erro ao atualizar",
+                tipo: "erro"
+            })
         }
     }
 
@@ -151,6 +178,7 @@ export default function ListaProdutosAdmin() {
                             <option value="Energéticos">Energéticos</option>
                             <option value="Sucos">Sucos</option>
                             <option value="Águas">Águas</option>
+                            <option value="Alcoólicas">Alcoólicas</option>
                         </select>
 
                         <button type="submit">

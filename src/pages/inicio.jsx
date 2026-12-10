@@ -1,16 +1,19 @@
-import ThemeButton from "../components/theme-button";
-import "../App.css";
-import NavigateButton from "../components/navigateButton";
-import SearchBar from "../components/barraPesquisa";
-import FilterBar from "../components/botãoFiltro";
+import SearchBar from "../components/BarraPesquisa/BarraPesquisa";
+import FilterBar from "../components/BotaoFiltro/BotaoFiltro";
 import { listarProdutos } from "../database/db";
 import { useEffect, useState } from "react";
-import ProdutoCard from "../components/ProdutoCard";
-import Header from "../components/Header";
+import ProdutoCard from "../components/ProdutoCard/ProdutoCard";
+import Header from "../components/Header/Header";
+import { useTheme } from "../context/useTheme";
+// Import via ES Module para o Vite incluir e resolver a URL do banner no build final
+import bannerImg from "../assets/banner.jpg";
+import "./css/Inicio.css";
 
+/**
+ * Página inicial com cabeçalho, pesquisa, filtro por categoria, banner e catálogo.
+ */
 export default function Inicio() {
-  const [dark, setDark] = useState(false);
-  const tema = dark ? "temaClaro" : "temaEscuro";
+  const { tema } = useTheme();
 
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("Todos");
@@ -33,7 +36,10 @@ export default function Inicio() {
       .includes(search.toLowerCase());
 
     const correspondeCategoria =
-      filter === "Todos" || produto.categoria === filter;
+      filter === "Todos" ||
+      produto.categoria === filter ||
+      // Mantém compatibilidade com produtos salvos antes da padronização para "Alcoólicas"
+      (filter === "Alcoólicas" && produto.categoria === "Alcoolica");
 
     return correspondePesquisa && correspondeCategoria;
   });
@@ -45,11 +51,6 @@ export default function Inicio() {
       <Header />
 
       <div className="Filtros">
-         <ThemeButton
-        dark={dark}
-        onToggle={() => setDark(!dark)}
-      />
-      
         <SearchBar
           search={search}
           setSearch={setSearch}
@@ -60,6 +61,11 @@ export default function Inicio() {
           setFilter={setFilter}
         />
       </div>
+
+      {/* Banner promocional alinhado à largura da barra de filtros */}
+      <section className="banner">
+        <img src={bannerImg} alt="Banner promocional DrinkALot" />
+      </section>
 
       <section className="catalogo">
         <div>
@@ -80,8 +86,6 @@ export default function Inicio() {
         </div>
       </section>
 
-      <NavigateButton />
-      <NavigateButton path="/admin" nome="Tela de Admin" />
     </section>
     
   );

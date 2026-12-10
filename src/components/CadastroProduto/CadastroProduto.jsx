@@ -1,8 +1,13 @@
-
 import { useState } from "react"
-import { salvarProduto, salvarProdutosEmLote } from "../database/db"
+import { salvarProduto, salvarProdutosEmLote } from "../../database/db"
+import { useDialog } from "../../context/useDialog"
+import "./CadastroProduto.css"
 
+/**
+ * Formulários de cadastro unitário e em lote (JSON) de produtos no painel admin.
+ */
 export default function CadastroProduto() {
+    const { abrirAlerta } = useDialog()
     const [nome, setNome] = useState("")
     const [foto, setFoto] = useState("")
     const [descricao, setDescricao] = useState("")
@@ -21,7 +26,11 @@ export default function CadastroProduto() {
             categoria
         })
 
-        alert("Produto cadastrado!")
+        // Aguarda o usuário fechar o modal antes de limpar os campos do formulário
+        await abrirAlerta("Produto cadastrado!", {
+            titulo: "Cadastro realizado",
+            tipo: "sucesso"
+        })
 
         setNome("")
         setFoto("")
@@ -57,11 +66,17 @@ export default function CadastroProduto() {
 
             await salvarProdutosEmLote(produtos)
 
-            alert(`${produtos.length} produtos cadastrados!`)
+            await abrirAlerta(`${produtos.length} produtos cadastrados!`, {
+                titulo: "Cadastro em lote",
+                tipo: "sucesso"
+            })
             setLote("")
 
         } catch (erro) {
-            alert("Erro no cadastro em lote: " + erro.message)
+            await abrirAlerta("Erro no cadastro em lote: " + erro.message, {
+                titulo: "Erro no cadastro",
+                tipo: "erro"
+            })
         }
     }
 
@@ -81,7 +96,7 @@ export default function CadastroProduto() {
 
                 <input
                     type="text"
-                    placeholder="Caminho da foto"
+                    placeholder="URL"
                     value={foto}
                     onChange={(e) => setFoto(e.target.value)}
                     required
@@ -114,6 +129,7 @@ export default function CadastroProduto() {
                     <option value="Energéticos">Energéticos</option>
                     <option value="Sucos">Sucos</option>
                     <option value="Águas">Águas</option>
+                    <option value="Alcoólicas">Alcoólicas</option>
                 </select>
 
                 <button type="submit">

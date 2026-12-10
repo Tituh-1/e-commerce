@@ -1,18 +1,15 @@
 
-import ThemeButton from "../components/theme-button"
-import '../App.css'
-import NavigateButton from "../components/navigateButton"
-import { useState } from "react"
-import CadastroProduto from "../components/cadastroProduto"
-import ListaProdutosAdmin from "../components/ListaProdutosAdmin"
+import NavigateButton from "../components/NavigateButton/NavigateButton"
+import { useTheme } from "../context/useTheme"
+import CadastroProduto from "../components/CadastroProduto/CadastroProduto"
+import ListaProdutosAdmin from "../components/ListaProdutosAdmin/ListaProdutosAdmin"
+import "./css/Admin.css"
 
 export default function Admin() {
-    const [dark, setDark] = useState(false)
-    const tema = dark ? 'temaClaro' : 'temaEscuro'
+    const { tema } = useTheme()
 
     return (
         <section id={tema}>
-            <ThemeButton dark={dark} onToggle={() => setDark(!dark)} />
             <NavigateButton path="/" nome="Voltar" />
 
             <CadastroProduto />

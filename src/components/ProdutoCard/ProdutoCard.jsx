@@ -1,18 +1,14 @@
+import { useState } from "react"
 import { Link } from "react-router-dom"
-import { adicionarAoCarrinho } from "../database/db"
+import ModalCarrinho from "../ModalCarrinho/ModalCarrinho"
+import "./ProdutoCard.css"
 
+/**
+ * Card de produto da vitrine.
+ * Mantém apenas o estado de abertura do modal e delega a lógica de gravação no carrinho ao ModalCarrinho.
+ */
 function ProdutoCard({ produto }) {
-
-    const handleAdicionar = async () => {
-        try {
-            await adicionarAoCarrinho(produto)
-
-            alert(`${produto.nome} adicionado ao carrinho!`)
-        } catch (erro) {
-            console.error("Erro ao adicionar:", erro)
-            alert("Erro ao adicionar produto.")
-        }
-    }
+    const [modalAberto, setModalAberto] = useState(false)
 
     return (
         <div className="produto-card">
@@ -37,10 +33,19 @@ function ProdutoCard({ produto }) {
 
             <button
                 type="button"
-                onClick={handleAdicionar}
+                onClick={() => setModalAberto(true)}
             >
                 Adicionar ao carrinho
             </button>
+
+            {/* Montagem condicional dentro do card: evita célula extra no CSS Grid do catálogo
+                e reinicia quantidade/confirmação automaticamente quando o modal fecha */}
+            {modalAberto && (
+                <ModalCarrinho
+                    produto={produto}
+                    onFechar={() => setModalAberto(false)}
+                />
+            )}
         </div>
     )
 }
